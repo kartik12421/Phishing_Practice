@@ -22,7 +22,7 @@ const products = [
   },
 ]
 
-export default function ProductPage({ username, onLogout }) {
+export default function ProductPage({ username, isLoggedIn, onLogout }) {
   const [cart, setCart] = useState(0)
   const [toast, setToast] = useState(null)
   const timerRef = useRef(null)
@@ -49,9 +49,11 @@ export default function ProductPage({ username, onLogout }) {
         </nav>
         <div className="shop-actions">
           <span className="cart-pill">Cart · {cart}</span>
-          <button type="button" className="logout-btn" onClick={onLogout}>
-            Log out
-          </button>
+          {isLoggedIn && (
+            <button type="button" className="logout-btn" onClick={onLogout}>
+              Log out
+            </button>
+          )}
         </div>
       </header>
 
@@ -60,7 +62,7 @@ export default function ProductPage({ username, onLogout }) {
           <h1>Frock &amp; Stockings</h1>
           <p>
             {username ? `Welcome, ${username}! ` : ''}
-            A dummy product page — pick your favourite below.
+            A product page — pick your favourite below.
           </p>
         </section>
 
@@ -87,7 +89,7 @@ export default function ProductPage({ username, onLogout }) {
       </main>
 
       <footer className="shop-footer">
-        Dummy product page · snapchat_clone demo
+        product page · snapchat shop
       </footer>
 
       {toast && <div className="toast">{toast}</div>}

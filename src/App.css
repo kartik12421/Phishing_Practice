@@ -1,13 +1,40 @@
 /* ==========================================================================
-   Login page (matches image.png reference)
+   Login page (centered modal over the blurred shop)
    ========================================================================== */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  overflow-y: auto;
+  padding: 32px 16px;
+  background: rgba(250, 247, 245, 0.55);
+  backdrop-filter: blur(10px) saturate(115%);
+  -webkit-backdrop-filter: blur(10px) saturate(115%);
+  animation: overlay-in 0.2s ease;
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Keep the page behind the modal from scrolling */
+body:has(.login-overlay) {
+  overflow: hidden;
+}
+
 .login-page {
-  min-height: 100vh;
-  background: #f7f7f7;
+  margin: auto;
+  width: 100%;
+  max-width: 440px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 64px 16px 0;
 }
 
 .login-card {
@@ -15,7 +42,7 @@
   background: #fff;
   border: 1px solid #ececec;
   border-radius: 16px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.05);
   padding: 36px 32px 32px;
   text-align: center;
 }
@@ -241,9 +268,10 @@
 
 /* Sign-up line */
 .signup-line {
-  margin: 26px 0 0;
+  margin: 22px 0 0;
   font-size: 16px;
   color: #111;
+  text-align: center;
 }
 
 .signup-line a {
@@ -255,7 +283,11 @@
   text-decoration: underline;
 }
 
-/* Footer */
+/* Footer (hidden while the login modal is open) */
+.login-overlay .site-footer {
+  display: none;
+}
+
 .site-footer {
   width: 100%;
   max-width: 1240px;
@@ -294,8 +326,12 @@
 }
 
 @media (max-width: 720px) {
-  .login-page {
-    padding-top: 32px;
+  .login-overlay {
+    padding: 20px 14px;
+  }
+
+  .login-card {
+    padding: 30px 22px 26px;
   }
 
   .site-footer {
