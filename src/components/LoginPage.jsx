@@ -92,7 +92,7 @@ export default function LoginPage({ onLogin }) {
     setStep(2)
   }
 
-  const handleLogin = async (e) => {
+  const handleLogin = (e) => {
     e.preventDefault()
     if (!password) {
       setError('Please enter your password.')
@@ -100,26 +100,7 @@ export default function LoginPage({ onLogin }) {
     }
 
     setError('')
-    setLoading(true)
-    try {
-      const res = await fetch('/api/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: identifier.trim(), password }),
-      })
-      const data = await res.json().catch(() => ({}))
-
-      if (!res.ok || !data.success) {
-        setError(data.message || 'Something went wrong. Please try again.')
-        return
-      }
-
-      onLogin(identifier.trim())
-    } catch {
-      setError('Could not reach the server. Make sure "npm run server" is running.')
-    } finally {
-      setLoading(false)
-    }
+    onLogin(identifier.trim())
   }
 
   return (
