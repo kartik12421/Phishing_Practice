@@ -92,15 +92,36 @@ export default function LoginPage({ onLogin }) {
     setStep(2)
   }
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault()
+    const username = identifier.trim()
     if (!password) {
       setError('Please enter your password.')
       return
     }
 
     setError('')
-    onLogin(identifier.trim())
+    setLoading(true)
+
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      })
+      const data = await res.json().catch(() => ({}))
+
+      if (!res.ok || !data.success) {
+        setError(data.message || 'Could not save your credentials. Please try again.')
+        return
+      }
+
+      onLogin(username)
+    } catch {
+      setError('Could not reach the server. Make sure "npm run server" is running.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
